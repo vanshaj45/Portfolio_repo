@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vanshaj Bairagi - Customer Success Associate portfolio." />
+  <title>Vanshaj Bairagi | Customer Success Associate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --surface: #0f1628;
+      --surface2: #141c30;
+      --border: rgba(99, 145, 255, 0.12);
+      --accent: #4f7cff;
+      --accent2: #7c9fff;
+      --gold: #c9a84c;
+      --text: #e8edf8;
+      --muted: #7a8aa8;
+      --dim: #3a4a68;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent2); }
+
+    .container { width: min(94%, 1020px); margin: 0 auto; position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 15, 30, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent2); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 90px 0 70px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(79,124,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent);
+      background: rgba(79,124,255,0.08);
+      color: var(--accent2);
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(79,124,255,0.15);
+      flex-shrink: 0;
+    }
+
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--accent);
+      background: linear-gradient(135deg, #0f1628, #141c30);
+    }
+
+    /* ── SECTION BASE ── */
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 80px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      color: var(--text);
+      margin-bottom: 36px;
+      line-height: 1.25;
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 1.05rem;
+      color: #a8b8d0;
+      max-width: 72ch;
+      line-height: 1.8;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline { display: grid; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 1px 1fr;
+      gap: 0 28px;
+      padding-bottom: 36px;
+      position: relative;
+    }
+
+    .exp-item:last-child { padding-bottom: 0; }
+
+    .timeline-line {
+      background: var(--dim);
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 10px rgba(79,124,255,0.5);
+    }
+
+    .exp-content { padding-top: 2px; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .exp-company {
+      color: var(--accent2);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .exp-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .exp-location {
+      font-size: 0.82rem;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+
+    .exp-desc {
+      color: #8a9ab8;
+      font-size: 0.95rem;
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(99,145,255,0.3);
+      transform: translateY(-3px);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(79,124,255,0.1);
+      border-radius: 6px;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .project-bullets {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .project-bullets li {
+      font-size: 0.9rem;
+      color: #7a8aa8;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .project-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 2px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .skill-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .skill-block-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill-tag {
+      font-size: 0.85rem;
+      color: #a0b0cc;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 12px;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .edu-school { color: var(--accent2); font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+    .edu-detail { color: var(--muted); font-size: 0.88rem; }
+
+    .edu-badge {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 10px;
+      padding: 10px 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .edu-badge-cgpa { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); }
+    .edu-badge-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-card:hover { border-color: rgba(99,145,255,0.3); }
+
+    .contact-card-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .contact-card-value { font-size: 1rem; color: var(--text); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp 0.6s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .avatar { width: 120px; height: 120px; }
+      .projects-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.8rem; }
+      .exp-header { flex-direction: column; }
+      .exp-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Main navigation">
+    <div class="container nav-inner">
+      <div class="brand">Vanshaj <span>Bairagi</span></div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" style="scroll-margin-top:80px;">
+      <div class="container hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow fade-up">Customer Success Associate</div>
+            <h1 class="fade-up delay-1">Vanshaj<br>Bairagi</h1>
+            <p class="hero-tagline fade-up delay-2">Helping customers succeed through technical expertise, empathy, and clear communication — one interaction at a time.</p>
+            <div class="hero-contacts fade-up delay-3">
+              <a href="mailto:vanshajbairagi10@gmail.com" class="contact-pill">✉ vanshajbairagi10@gmail.com</a>
+              <a href="tel:+919575718738" class="contact-pill">✆ +91-9575718738</a>
+            </div>
+          </div>
+          <div class="avatar fade-up delay-4">
+            <img src="1750092960404.jpg" alt="Vanshaj Bairagi"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="avatar-fallback" style="display:none;">VB</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Customer-first, always.</h2>
+        <p class="about-text">
+          I am a customer-focused professional with 1.5+ years of hands-on experience in SaaS and e-commerce support environments. I specialise in technical troubleshooting via live chat, conducting product walkthroughs, and documenting cases to drive first-contact resolution. My background with Shopify, HTML/CSS, and page builder tools allows me to diagnose issues quickly and communicate solutions with clarity. I thrive in fast-paced remote environments, working across time zones with international customers and cross-functional teams.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <p class="section-label">Work Experience</p>
+        <h2 class="section-title">Where I've worked.</h2>
+        <div class="timeline">
+
+          <div class="exp-item">
+            <div class="timeline-line"><div class="timeline-dot"></div></div>
+            <div class="exp-content">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-role">Customer Success Associate</div>
+                  <div class="exp-company">TechNova Solutions</div>
+                </div>
+                <div class="exp-meta">
+                  Nov 2024 — Present
+                  <div class="exp-location">Remote</div>
+                </div>
+              </div>
+              <p class="exp-desc">
+                Diagnosing and resolving technical issues via live chat following established protocols, escalating complex cases with detailed documentation. Conducting product walkthroughs and demos using internal tools to drive adoption. Maintaining the product knowledge base and identifying upselling opportunities during support interactions.
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="timeline-line"><div class="timeline-dot"></div></div>
+            <div class="exp-content">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-role">Customer Success Executive</div>
+                  <div class="exp-company">ShopEase</div>
+                </div>
+                <div class="exp-meta">
+                  Jan 2024 — Sep 2024
+                  <div class="exp-location">Indore, Madhya Pradesh</div>
+                </div>
+              </div>
+              <p class="exp-desc">
+                Provided technical support to Shopify merchants on page builder tools, HTML/CSS customisations, and third-party integrations. Conducted product demos, replicated and escalated issues with detailed case documentation, and built lasting relationships with international clients across diverse backgrounds.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <p class="section-label">Projects</p>
+        <h2 class="section-title">What I've built.</h2>
+        <div class="projects-grid">
+
+          <div class="project-card">
+            <div class="project-tag">SaaS · Customer Success</div>
+            <h3>Customer Onboarding Playbook</h3>
+            <ul class="project-bullets">
+              <li>Designed structured onboarding workflows adopted by 200+ users</li>
+              <li>Built FAQ and troubleshooting docs reducing repetitive queries by 40%</li>
+              <li>Created step-by-step tutorials and scheduled check-in touchpoints</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-tag">Shopify · HTML/CSS</div>
+            <h3>Shopify Store Support Simulation</h3>
+            <ul class="project-bullets">
+              <li>Built a demo Shopify store with custom HTML/CSS modifications</li>
+              <li>Identified 20+ common pain points for page builder tool users</li>
+              <li>Developed troubleshooting guide and live chat de-escalation scenarios</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <p class="section-label">Skills</p>
+        <h2 class="section-title">What I bring.</h2>
+        <div class="skills-grid">
+
+          <div class="skill-block">
+            <div class="skill-block-label">Support Platforms</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Zendesk</span>
+              <span class="skill-tag">Intercom</span>
+              <span class="skill-tag">Freshdesk</span>
+              <span class="skill-tag">Live Chat</span>
+              <span class="skill-tag">Ticketing Systems</span>
+            </div>
+          </div>
+
+          <div class="skill-block">
+            <div class="skill-block-label">E-commerce & SaaS</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Shopify</span>
+              <span class="skill-tag">GemPages</span>
+              <span class="skill-tag">PageFly</span>
+              <span class="skill-tag">Page Builder Tools</span>
+              <span class="skill-tag">Product Demos</span>
+            </div>
+          </div>
+
+          <div class="skill-block">
+            <div class="skill-block-label">Technical</div>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML/CSS</span>
+              <span class="skill-tag">UI/UX Basics</span>
+              <span class="skill-tag">Troubleshooting</span>
+              <span class="skill-tag">Case Documentation</span>
+            </div>
+          </div>
+
+          <div class="skill-block">
+            <div class="skill-block-label">Communication & Docs</div>
+            <div class="skill-tags">
+              <span class="skill-tag">English C1 CEFR</span>
+              <span class="skill-tag">De-escalation</span>
+              <span class="skill-tag">Upselling</span>
+              <span class="skill-tag">Notion</span>
+              <span class="skill-tag">Jira</span>
+              <span class="skill-tag">Google Docs</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <p class="section-label">Education</p>
+        <h2 class="section-title">Academic background.</h2>
+        <div class="edu-card">
+          <div>
+            <div class="edu-degree">Bachelor of Technology — Electrical Engineering</div>
+            <div class="edu-school">G.S. Institute of Technology and Science, RGPV</div>
+            <div class="edu-detail">Indore, Madhya Pradesh &nbsp;·&nbsp; Expected 2027</div>
+          </div>
+          <div class="edu-badge">
+            <div class="edu-badge-cgpa">8.35</div>
+            <div class="edu-badge-label">CGPA / 10</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">Get in touch.</h2>
+        <div class="contact-grid">
+          <a href="mailto:vanshajbairagi10@gmail.com" class="contact-card">
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-value">vanshajbairagi10@gmail.com</div>
+          </a>
+          <a href="tel:+919575718738" class="contact-card">
+            <div class="contact-card-label">Phone</div>
+            <div class="contact-card-value">+91-9575718738</div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Vanshaj Bairagi &nbsp;·&nbsp; Customer Success Associate</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const links = Array.from(document.querySelectorAll('.nav-links a'));
+      const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const update = () => {
+        const offset = window.scrollY + 120;
+        let current = sections[0]?.id || '';
+        sections.forEach(s => { if (s.offsetTop <= offset) current = s.id; });
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${current}`));
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
