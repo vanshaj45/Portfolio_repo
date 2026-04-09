@@ -383,6 +383,25 @@
       top: 2px;
     }
 
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      margin-top: 16px;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(99,145,255,0.55);
+      padding-bottom: 3px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
     /* ── SKILLS ── */
     .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
@@ -614,6 +633,7 @@
               <li>Built FAQ and troubleshooting docs reducing repetitive queries by 40%</li>
               <li>Created step-by-step tutorials and scheduled check-in touchpoints</li>
             </ul>
+            <a class="project-link" href="https://vanshaj45.github.io/Shopify_Project/" target="_blank" rel="noopener noreferrer">View live site</a>
           </div>
 
           <div class="project-card">
